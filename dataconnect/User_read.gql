@@ -1,0 +1,29 @@
+
+# This is a file for you to write an un-named query.
+# Only one un-named query is allowed per file.
+query {
+  users{
+    id
+    username
+    name
+    email
+    role
+    status
+    creationDate
+    company
+    address
+    city
+    postalCode
+    country
+    aboutMe
+    profileImg
+    posts
+    followers
+    following
+    reminders
+    language
+    recentActivity
+    twoFactor
+    postNotifications
+  }
+}

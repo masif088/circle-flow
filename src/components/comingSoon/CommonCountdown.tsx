@@ -1,0 +1,60 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { CountdownRendererProps } from "@/types/comingSoon";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+const Countdown = dynamic(() => import("react-countdown"), {
+  ssr: false,
+  loading: () => <p>Loading countdown...</p>,
+});
+
+const CommonCountdown = () => {
+  const [style, setStyle] = useState({});
+  useEffect(() => {
+    setTimeout(function () {
+      setStyle({ style: { display: "none" } });
+    }, 1000);
+  }, []);
+
+  const renderer = ({ days, hours, minutes, seconds, completed }: CountdownRendererProps) => {
+    if (completed) {
+      return "You are good to go!";
+    } else {
+      return (
+        <ul className="simple-list flex-row">
+          <li>
+            <span id="days" className="time digits">
+              {days}
+            </span>
+            <span className="title">days</span>
+          </li>
+          <li>
+            <span className="time digits" id="hours">
+              {hours}
+            </span>
+            <span className="title">Hours</span>
+          </li>
+          <li>
+            <span className="time digits" id="minutes">
+              {minutes}
+            </span>
+            <span className="title">Minutes</span>
+          </li>
+          <li>
+            <span className="time digits" id="seconds">
+              {seconds}
+            </span>
+            <span className="title">Seconds</span>
+          </li>
+        </ul>
+      );
+    }
+  };
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = d.getMonth();
+  const day = d.getDate();
+  const countdown = new Date(year, month, day + 15).getTime();
+
+  return <Countdown date={countdown} renderer={renderer} />;
+};
+export default CommonCountdown;

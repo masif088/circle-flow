@@ -1,0 +1,40 @@
+import { getGender } from "@/components/ecommerce/CustomFunctions";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { filterGender, removeGender } from "@/redux/reducers/FilterSlice";
+import { ChangeEvent } from "react";
+import { Input, Label } from "reactstrap";
+
+const GenderFilter = () => {
+  const { productItem } = useAppSelector((state) => state.product);
+  const gender = getGender(productItem);
+  const dispatch = useAppDispatch();
+  const { filter } = useAppSelector((state) => state.filterData);
+
+  const ClickCategory = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.checked === true) {
+      dispatch(filterGender(e.target.value));
+    } else {
+      dispatch(removeGender(e.target.value));
+    }
+  };
+
+  return (
+    <div className="checkbox-animated">
+      {gender.map((item, i) => (
+        <Label className="d-block" key={i}>
+          <Input
+            className="radio_animated"
+            defaultChecked={filter.brand.includes(item) ? true : false}
+            type="radio"
+            name="name"
+            value={item}
+            onChange={ClickCategory}
+          />
+          {item}
+        </Label>
+      ))}
+    </div>
+  );
+};
+
+export default GenderFilter;

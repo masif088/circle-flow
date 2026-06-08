@@ -1,0 +1,131 @@
+import { Product } from "@/types/dashboard";
+
+export const ShopCategories = [
+  { title: "Phone", image: "dashboard-8/shop-categories/phone.png" },
+  { title: "Camera", image: "dashboard-8/shop-categories/camera.png" },
+  { title: "Laptop", image: "dashboard-8/shop-categories/laptop.png" },
+  { title: "Mouse", image: "dashboard-8/shop-categories/mouse.png" },
+  { title: "TV", image: "dashboard-8/shop-categories/tv.png" },
+  { title: "Drone", image: "dashboard-8/shop-categories/drone.png" },
+  { title: "Watch", image: "dashboard-8/shop-categories/watch.png" },
+  { title: "Headphone", image: "dashboard-8/shop-categories/headphone.png" },
+  { title: "Speaker", image: "dashboard-8/shop-categories/speaker.png" },
+  { title: "Games", image: "dashboard-8/shop-categories/controller.png" },
+];
+
+export const ProductsList: Product[] = [
+  {
+    id: 1,
+    title: "Bluetooth Calling Smartwatch",
+    price: 109.0,
+    image: "dashboard-8/product-categories/watch-2.png",
+    quantity: 1,
+    category: "Watch",
+  },
+  {
+    id: 2,
+    title: "Microsoft Surface Laptop",
+    price: 187.0,
+    image: "dashboard-8/product-categories/laptop.png",
+    quantity: 1,
+    category: "Laptop",
+  },
+  {
+    id: 3,
+    title: "Gaming Over Ear Headphone",
+    price: 76.0,
+    image: "dashboard-8/product-categories/headphone.png",
+    quantity: 1,
+    category: "Headphone",
+  },
+  {
+    id: 4,
+    title: "Apple iPhone 14 Plus",
+    price: 132.0,
+    image: "dashboard-8/product-categories/phone.png",
+    quantity: 1,
+    category: "Phone",
+  },
+  {
+    id: 5,
+    title: "Apple Smart HD TV",
+    price: 789.0,
+    image: "dashboard-8/product-categories/dvd.png",
+    quantity: 1,
+    category: "TV",
+  },
+  {
+    id: 6,
+    title: "Apple iPhone 14 Plus",
+    price: 809.0,
+    image: "dashboard-8/product-categories/mac-laptop.png",
+    quantity: 1,
+    category: "Laptop",
+  },
+  {
+    id: 7,
+    title: "Speakers Wireless",
+    price: 541.0,
+    image: "dashboard-8/product-categories/speaker.png",
+    quantity: 1,
+    category: "Speaker",
+  },
+  {
+    id: 8,
+    title: "M185 Compact Wireless Mouse",
+    price: 200.0,
+    image: "dashboard-8/product-categories/mouse.png",
+    quantity: 1,
+    category: "Mouse",
+  },
+  {
+    id: 9,
+    title: "Wireless Headphone",
+    price: 333.0,
+    image: "dashboard-8/product-categories/wireless-headphone.png",
+    quantity: 1,
+    category: "Headphone",
+  },
+  {
+    id: 10,
+    title: "RGB Gaming Keyboard",
+    price: 198.0,
+    image: "dashboard-8/product-categories/keyboard.png",
+    quantity: 1,
+    category: "Keyboard",
+  },
+  {
+    id: 11,
+    title: "MacBook Air 13.3-inch",
+    price: 409.0,
+    image: "dashboard-8/product-categories/ipad.png",
+    quantity: 1,
+    category: "Laptop",
+  },
+  {
+    id: 12,
+    title: "SYMA X5SW Remote control..",
+    price: 341.0,
+    image: "dashboard-8/product-categories/drone.png",
+    quantity: 1,
+    category: "Drone",
+  },
+];
+
+export const PaymentMethods = [
+  {
+    id: 1,
+    name: "Cash",
+    icon: "dashboard-8/payment-option/cash.svg",
+  },
+  {
+    id: 2,
+    name: "Card",
+    icon: "dashboard-8/payment-option/card.svg",
+  },
+  {
+    id: 3,
+    name: "E-Wallet",
+    icon: "dashboard-8/payment-option/wallet.svg",
+  },
+];

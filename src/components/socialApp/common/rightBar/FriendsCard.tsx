@@ -1,0 +1,34 @@
+import { FriendsTitle, ImagePath } from "@/constants";
+import { FriendsImages } from "@/data/SocialApp";
+import Image from "next/image";
+import { useState } from "react";
+import { Card, CardBody, Collapse } from "reactstrap";
+import HeaderWithIcon from "../HeaderWithIcon";
+
+const FriendsCard = () => {
+  const [isOpen, setIsOpen] = useState(true);
+
+  return (
+    <Card>
+      <HeaderWithIcon Heading={FriendsTitle} isOpen={isOpen} setIsOpen={setIsOpen} />
+      <Collapse isOpen={isOpen}>
+        <CardBody className="avatar-showcase filter-cards-view">
+          {FriendsImages.map((data, index) => (
+            <div className="d-inline-block friend-pic" key={index}>
+              <Image
+                className="img-50 rounded-circle"
+                src={`${ImagePath}/user/${data}`}
+                alt="images"
+                width={50}
+                height={50}
+                unoptimized
+              />
+            </div>
+          ))}
+        </CardBody>
+      </Collapse>
+    </Card>
+  );
+};
+
+export default FriendsCard;

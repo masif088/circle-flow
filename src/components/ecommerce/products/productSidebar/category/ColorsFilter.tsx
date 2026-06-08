@@ -1,0 +1,34 @@
+import { getColors } from "@/components/ecommerce/CustomFunctions";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { filterColor } from "@/redux/reducers/FilterSlice";
+import { MouseEvent } from "react";
+
+const ColorsFilter = () => {
+  const { productItem } = useAppSelector((state) => state.product);
+  const dispatch = useAppDispatch();
+  const colors = getColors(productItem);
+
+  const colorHandle = (event: MouseEvent<HTMLLIElement>, color: string) => {
+    const elem = document.getElementsByClassName("color-selector")[0].getElementsByTagName("li");
+    for (let i = 0; i < elem.length; i++) {
+      elem[i].classList.remove("active");
+    }
+    (event.target as Element).classList.add("active");
+    dispatch(filterColor(color));
+  };
+
+  return (
+    <div className="product-filter slider-product">
+      <h6 className="f-w-600 mb-2">{"Colors"}</h6>
+      <div className="color-selector">
+        <ul className="d-flex gap-1">
+          {colors.map((color, i) => (
+            <li className={color} title={color} onClick={(e) => colorHandle(e, color)} key={i}></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+export default ColorsFilter;
